@@ -1,10 +1,17 @@
 import { Router } from "express";
-import { getProducts, createProduct } from "../controllers/product.controller";
+import { getProducts, createProduct, getProductById, updateProduct, deleteProduct } from "../controllers/product.controller";
 
 const productRoutes = Router();
 
-productRoutes.route('/') // /api/v1/products
+// Rutas de Colección (/api/v1/products)
+productRoutes.route('/') 
     .get(getProducts)
     .post(createProduct);
+
+// Rutas individuales por ID (/api/v1/products/:id)
+productRoutes.route('/:id')
+    .get(getProductById)
+    .put(updateProduct)
+    .delete(deleteProduct);
 
 export default productRoutes;

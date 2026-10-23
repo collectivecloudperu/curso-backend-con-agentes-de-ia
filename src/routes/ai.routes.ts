@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { processLocalPrompt } from "../controllers/ai.controller";
-import { processCloudPrompt } from "../controllers/cloudAI.controller";
+import { enrichProductWithAI, processCloudPrompt } from "../controllers/cloudAI.controller";
 
 const aiRoutes = Router();
 
@@ -9,5 +9,8 @@ aiRoutes.post('/local', processLocalPrompt);
 
 // Endpoint Cloud
 aiRoutes.post('/cloud', processCloudPrompt)
+
+// Endpoint Enrich
+aiRoutes.post("/enrich", enrichProductWithAI)
 
 export default aiRoutes;

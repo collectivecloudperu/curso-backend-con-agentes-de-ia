@@ -1,6 +1,38 @@
 import { Request, Response } from "express";
 import { cloudAI } from "../config/gemini";
 import { aiProductEnrichmentSchema } from "../schemas/product.schema";
+import { loadAgentContext } from "../utils/contextLoader";
+import { success } from "zod";
+
+export const agentWithContextTask = async (req: Request, res: Response):Promise<void> => {
+
+    const { task } = req.body;
+
+    const projectContext = loadAgentContext();
+
+    try {
+        const response = await cloudAI.models.generateContent({
+            model: "gemini-2.5-flash",
+            contents: `Basándote estrictamente en las directrices del proyecto:\n\n${projectContext}\n\nTarea a resolver: ${task}`,
+            config: {
+                temperature: 0.2,
+            },
+        });
+
+        res.json({
+            success: true,
+            agent: "Context-Aware-Agent",
+            output: response.text ? response.text.trim() : "Sin respuesta",
+        });
+    } catch (error: any) {
+        res.status(500).json({
+            success: false,
+            message: "Error en la ejecución del agente con contexto.",
+            error: error.message,
+        });
+    }
+};
+
 
 export const enrichProductWithAI = async (
     req: Request,
